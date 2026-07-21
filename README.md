@@ -1,21 +1,31 @@
-🌱 Renewable Energy Management System
+# 🌱 Renewable Energy Management System
 
-A Microservices-based Renewable Energy Management System developed using Java 21, Spring Boot, Spring Data JPA, H2 Database, REST APIs, and Spring Cloud API Gateway. The system manages renewable energy sources such as Solar Panels, Wind Turbines, and Battery Storage, and intelligently distributes power based on demand.
+A **Microservices-based Renewable Energy Management System** developed using **Java 21, Spring Boot, Spring Data JPA, H2 Database, REST APIs, RestTemplate, and Spring Cloud API Gateway**.
 
-📌 Project Overview
+This application manages renewable energy sources such as **Solar Panels, Wind Turbines, and Battery Storage**, and intelligently distributes power based on energy demand.
 
-The Renewable Energy Management System is designed to simulate a real-world renewable energy platform where energy generated from different renewable sources is monitored and distributed efficiently.
+---
 
-The application follows a Microservices Architecture, where each service is responsible for a specific task and communicates with other services through REST APIs.
+# 📌 Project Overview
 
-The system allows users to:
-🌞 Manage Solar Panel information
-🌬️ Monitor Wind Turbine energy generation
-🔋 Track Battery storage and charging status
-⚡ Distribute power based on required demand
-🔄 Communicate between services using RestTemplate
-🌐 Access all services through an API Gateway
-🏗️ System Architecture
+The Renewable Energy Management System simulates a real-world renewable energy platform where energy generated from multiple renewable sources is monitored, stored, and distributed efficiently.
+
+The project follows a **Microservices Architecture**, where each service performs a specific responsibility and communicates with other services through **REST APIs**.
+
+### ✨ Key Features
+
+- 🌞 Manage Solar Panel information
+- 🌬️ Monitor Wind Turbine energy generation
+- 🔋 Track Battery storage information
+- ⚡ Calculate and distribute power based on demand
+- 🔄 Service-to-Service Communication using RestTemplate
+- 🌐 Centralized API Routing using API Gateway
+
+---
+
+# 🏗️ System Architecture
+
+```text
                     Client
                       │
                       ▼
@@ -30,184 +40,241 @@ The system allows users to:
       └───────────────┼────────────────┘
                       ▼
           Distribution Service (8084)
-🚀 Technologies Used
-Technology	Version
-Java	21
-Spring Boot	3.x
-Spring Web	Latest
-Spring Data JPA	Latest
-Spring Cloud Gateway	Latest
-RestTemplate	Latest
-H2 Database	Latest
-Maven	3.x
-IntelliJ IDEA	Latest
-Postman	Latest
-📂 Project Structure
+```
+
+---
+
+# 🚀 Technologies Used
+
+| Technology | Version |
+|------------|---------|
+| Java | 21 |
+| Spring Boot | 3.x |
+| Spring Web | Latest |
+| Spring Data JPA | Latest |
+| Spring Cloud Gateway | Latest |
+| RestTemplate | Latest |
+| H2 Database | Latest |
+| Maven | 3.x |
+| IntelliJ IDEA | Latest |
+| Postman | Latest |
+
+---
+
+# 📂 Project Structure
+
+```text
 Renewable-Energy-Management-System
 │
 ├── api-gateway
-│
 ├── solar-service
-│
 ├── wind-service
-│
 ├── battery-service
-│
 ├── distribution-service
-│
-├── postman
-│
-└── README.md
-🔧 Microservices
-🌞 1. Solar Service
+├── README.md
+```
 
-Port: 8081
+---
 
-Responsibilities
-Register Solar Panels
-View Solar Panels
-Update Solar Panel Details
-Delete Solar Panels
-Get Solar Panel by ID
-🌬️ 2. Wind Service
+# 🔧 Microservices
 
-Port: 8082
+## 🌞 Solar Service
 
-Responsibilities
-Register Wind Turbines
-View Wind Turbines
-Update Wind Turbine Details
-Delete Wind Turbines
-Get Wind Turbine by ID
-🔋 3. Battery Service
+**Port:** `8081`
 
-Port: 8083
+### Responsibilities
 
-Responsibilities
-Register Battery
-View Battery Details
-Update Battery Information
-Delete Battery
-Get Battery by ID
-⚡ 4. Distribution Service
+- Register Solar Panels
+- View Solar Panels
+- Update Solar Panel Details
+- Delete Solar Panels
+- Get Solar Panel by ID
 
-Port: 8084
+---
 
-Responsibilities
-Collect Solar Energy Information
-Collect Wind Energy Information
-Collect Battery Information
-Calculate Required Power Distribution
-Save Distribution Details
-View Distribution History
+## 🌬️ Wind Service
 
-The Distribution Service communicates with the Solar, Wind, and Battery services using RestTemplate.
+**Port:** `8082`
 
-🌐 5. API Gateway
+### Responsibilities
 
-Port: 8080
+- Register Wind Turbines
+- View Wind Turbines
+- Update Wind Turbine Details
+- Delete Wind Turbines
+- Get Wind Turbine by ID
 
-The API Gateway acts as a single entry point for all client requests and routes them to the appropriate microservice.
+---
 
-🗄️ H2 Database Console
+## 🔋 Battery Service
 
-Each microservice uses its own H2 In-Memory Database.
+**Port:** `8083`
 
-Service	Port	H2 Console
-Solar Service	8081	http://localhost:8081/h2-console
-Wind Service	8082	http://localhost:8082/h2-console
-Battery Service	8083	http://localhost:8083/h2-console
-Distribution Service	8084	http://localhost:8084/h2-console
-Login Details
+### Responsibilities
 
-Driver Class
+- Register Battery
+- View Battery Details
+- Update Battery Information
+- Delete Battery
+- Get Battery by ID
 
+---
+
+## ⚡ Distribution Service
+
+**Port:** `8084`
+
+### Responsibilities
+
+- Collect Solar Service data
+- Collect Wind Service data
+- Collect Battery Service data
+- Calculate Power Distribution
+- Store Distribution History
+- View Distribution Details
+
+The Distribution Service communicates with the Solar, Wind, and Battery services using **RestTemplate**.
+
+---
+
+## 🌐 API Gateway
+
+**Port:** `8080`
+
+Acts as the **single entry point** for all client requests and routes them to the appropriate microservice.
+
+---
+
+# 🗄️ H2 Database Console
+
+Each microservice uses its own **H2 In-Memory Database**.
+
+| Service | Port | H2 Console |
+|----------|------|------------|
+| Solar Service | 8081 | http://localhost:8081/h2-console |
+| Wind Service | 8082 | http://localhost:8082/h2-console |
+| Battery Service | 8083 | http://localhost:8083/h2-console |
+| Distribution Service | 8084 | http://localhost:8084/h2-console |
+
+### Login Details
+
+**Driver Class**
+
+```text
 org.h2.Driver
-JDBC URL
+```
 
-Solar Service
+### JDBC URL
 
-jdbc:h2:mem:solar_db
+| Service | JDBC URL |
+|----------|----------|
+| Solar | `jdbc:h2:mem:solar_db` |
+| Wind | `jdbc:h2:mem:wind_db` |
+| Battery | `jdbc:h2:mem:battery_db` |
+| Distribution | `jdbc:h2:mem:distribution_db` |
 
-Wind Service
+**Username**
 
-jdbc:h2:mem:wind_db
-
-Battery Service
-
-jdbc:h2:mem:battery_db
-
-Distribution Service
-
-jdbc:h2:mem:distribution_db
-Username
+```text
 sa
-Password
+```
 
-Leave blank.
+**Password**
 
-📡 REST APIs
-🌞 Solar Service
-Method	Endpoint
-POST	/solar-panels
-GET	/solar-panels
-GET	/solar-panels/{id}
-PUT	/solar-panels/{id}
-DELETE	/solar-panels/{id}
-🌬️ Wind Service
-Method	Endpoint
-POST	/wind-turbines
-GET	/wind-turbines
-GET	/wind-turbines/{id}
-PUT	/wind-turbines/{id}
-DELETE	/wind-turbines/{id}
-🔋 Battery Service
-Method	Endpoint
-POST	/battery
-GET	/battery
-GET	/battery/{id}
-PUT	/battery/{id}
-DELETE	/battery/{id}
-⚡ Distribution Service
-Method	Endpoint
-POST	/distribution/balance?requiredPower=700
-GET	/distribution
-GET	/distribution/{id}
-🔄 Service Communication
+```text
+Leave blank
+```
 
-The Distribution Service communicates with the following services using RestTemplate:
+---
 
-Solar Service
-Wind Service
-Battery Service
+# 📡 REST APIs
 
-Based on the available power from each source, the Distribution Service calculates and stores the final power distribution.
+## 🌞 Solar Service
 
-✅ Features
-Microservices Architecture
-RESTful APIs
-CRUD Operations
-Layered Architecture
-DTO Pattern
-Spring Data JPA
-H2 Database
-REST API Communication
-API Gateway Routing
-Exception Handling
-📮 API Testing
+| Method | Endpoint |
+|---------|----------|
+| POST | `/solar-panels` |
+| GET | `/solar-panels` |
+| GET | `/solar-panels/{id}` |
+| PUT | `/solar-panels/{id}` |
+| DELETE | `/solar-panels/{id}` |
 
-All APIs were tested successfully using Postman.
+---
 
-Example:
+## 🌬️ Wind Service
 
-Calculate Power Distribution
+| Method | Endpoint |
+|---------|----------|
+| POST | `/wind-turbines` |
+| GET | `/wind-turbines` |
+| GET | `/wind-turbines/{id}` |
+| PUT | `/wind-turbines/{id}` |
+| DELETE | `/wind-turbines/{id}` |
 
-POST
+---
 
-http://localhost:8084/distribution/balance?requiredPower=700
+## 🔋 Battery Service
 
-Response
+| Method | Endpoint |
+|---------|----------|
+| POST | `/battery` |
+| GET | `/battery` |
+| GET | `/battery/{id}` |
+| PUT | `/battery/{id}` |
+| DELETE | `/battery/{id}` |
 
+---
+
+## ⚡ Distribution Service
+
+| Method | Endpoint |
+|---------|----------|
+| POST | `/distribution/balance?requiredPower=700` |
+| GET | `/distribution` |
+| GET | `/distribution/{id}` |
+
+---
+
+# 🔄 Service Communication
+
+The **Distribution Service** communicates with:
+
+- Solar Service
+- Wind Service
+- Battery Service
+
+using **RestTemplate** to retrieve renewable energy data and calculate the final power distribution.
+
+---
+
+# ✅ Features
+
+- Microservices Architecture
+- RESTful APIs
+- CRUD Operations
+- Layered Architecture
+- DTO Pattern
+- Spring Data JPA
+- H2 Database
+- REST API Communication
+- API Gateway Routing
+- Exception Handling
+
+---
+
+# 📮 API Testing
+
+All APIs were tested using **Postman**.
+
+### Sample Request
+
+```http
+POST http://localhost:8084/distribution/balance?requiredPower=700
+```
+
+### Sample Response
+
+```json
 {
   "id": 1,
   "requiredPower": 700,
@@ -216,43 +283,60 @@ Response
   "batteryPowerUsed": 100,
   "message": "Power Distributed Successfully"
 }
-▶️ Running the Project
-Step 1
+```
+
+---
+
+# ▶️ Running the Project
+
+### Step 1
 
 Clone the repository.
 
+```bash
 git clone https://github.com/your-username/Renewable-Energy-Management-System.git
-Step 2
+```
 
-Open all microservices in IntelliJ IDEA.
+### Step 2
 
-Step 3
+Open each microservice in IntelliJ IDEA.
+
+### Step 3
 
 Run the services in the following order:
 
-Solar Service (8081)
-Wind Service (8082)
-Battery Service (8083)
-Distribution Service (8084)
-API Gateway (8080)
-Step 4
+1. Solar Service (8081)
+2. Wind Service (8082)
+3. Battery Service (8083)
+4. Distribution Service (8084)
+5. API Gateway (8080)
+
+### Step 4
 
 Access the H2 Console or test the APIs using Postman.
 
-📈 Future Enhancements
-Eureka Service Discovery
-Spring Security with JWT Authentication
-Docker Containerization
-Kubernetes Deployment
-Prometheus Monitoring
-Grafana Dashboard
-CI/CD with GitHub Actions
-👨‍💻 Author
+---
 
-212225220014
+# 📈 Future Enhancements
 
-K. Ashwin Nehrej
+- Eureka Service Discovery
+- Spring Security with JWT Authentication
+- Docker Containerization
+- Kubernetes Deployment
+- Prometheus Monitoring
+- Grafana Dashboard
+- CI/CD using GitHub Actions
 
-B.Tech – Information Technology
+---
 
-Saveetha Engineering College
+# 👨‍💻 Author
+
+REF : 212225220014
+
+**K. Ashwin Nehrej**
+
+**B.Tech – Information Technology**
+
+**Saveetha Engineering College**
+
+---
